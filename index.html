@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cidade Conectada</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Cidade Conectada</h1>
+    <p>Relato de problemas de infraestrutura urbana</p>
+
+    <form onsubmit="return validarEnvio();">
+
+        <!-- Campo oculto anti-spam -->
+        <input type="text" id="empresa" style="display:none">
+
+        <div class="grupo">
+            <label>Nome do solicitante</label>
+            <input type="text" id="nome" required>
+        </div>
+
+        <div class="grupo">
+            <label>Telefone / WhatsApp</label>
+            <input type="tel" id="telefone" placeholder="(00) 00000-0000" required>
+        </div>
+
+        <div class="grupo">
+            <label>Setor do problema</label>
+            <select id="setor" required>
+                <option value="">Selecione</option>
+                <option>Sinalização</option>
+                <option>Água</option>
+                <option>Iluminação Pública</option>
+                <option>Pavimentação</option>
+                <option>Limpeza Urbana</option>
+                <option>Não definido</option>
+            </select>
+        </div>
+
+        <div class="grupo">
+            <label>Bairro</label>
+            <input type="text" id="bairro" required>
+        </div>
+
+        <div class="grupo">
+            <label>Rua</label>
+            <input type="text" id="rua" required>
+        </div>
+
+        <div class="grupo">
+            <label>Referência (opcional)</label>
+            <input type="text" id="referencia">
+        </div>
+
+        <div class="grupo">
+            <label>Descrição do problema</label>
+            <textarea id="mensagem" required></textarea>
+        </div>
+
+        <button type="submit">Enviar Relatório</button>
+    </form>
+</div>
+
+<script>
+/*Máscara de telefone */
+document.getElementById("telefone").addEventListener("input", function(e) {
+    let x = e.target.value.replace(/\D/g, "")
+        .match(/(\d{0,2})(\d{0,5})(\d{0,4})/);
+    e.target.value = !x[2] ? x[1] :
+        "(" + x[1] + ") " + x[2] + (x[3] ? "-" + x[3] : "");
+});
+
+/* Envio via mailto */
+function enviarEmail() {
+
+    const emailPrefeitura = "cidadeconectada.ads@gmail.com"; 
+    const assunto = encodeURIComponent("Relato de infraestrutura - Cidade Conectada");
+
+    const referencia = document.getElementById("referencia").value || "Não informado";
+
+    const corpo = encodeURIComponent(
+        "Nome: " + document.getElementById("nome").value + "\n" +
+        "Telefone: " + document.getElementById("telefone").value + "\n" +
+        "Setor: " + document.getElementById("setor").value + "\n" +
+        "Bairro: " + document.getElementById("bairro").value + "\n" +
+        "Rua: " + document.getElementById("rua").value + "\n" +
+        "Referência: " + referencia + "\n\n" +
+        "Descrição do problema:\n" +
+        document.getElementById("mensagem").value
+    );
+
+    window.location.href = `mailto:${emailPrefeitura}?subject=${assunto}&body=${corpo}`;
+}
+</script>
+
+</body>
+</html>
